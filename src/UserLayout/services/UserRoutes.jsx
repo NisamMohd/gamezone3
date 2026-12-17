@@ -4,7 +4,7 @@ import { Navigate, Outlet } from "react-router-dom";
 
 function UserRoutes() {
   const { user, status } = useSelector((state) => state.auth);
-  if (user?.role !== "customer") {
+  if (user?.role === "admin") {
     return <Navigate to="/admin" replace />;
   }
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Outlet, Link, useLocation } from "react-router-dom";
+import { Outlet, Link, useLocation, Navigate } from "react-router-dom";
 import NavbarAdmin from "../components/NavbarAdmin";
 import {
   UserCog,
@@ -10,10 +10,17 @@ import {
   X,
 } from "lucide-react";
 
+import { useSelector } from "react-redux";
+
 function Admin() {
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { user } = useSelector((state) => state.auth)
 
+  if(user?.role !== "admin"){
+    return <Navigate to="/" replace />
+  }
+  
   const navItems = [
     { to: "/admin", key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
     {
@@ -132,7 +139,7 @@ function Admin() {
 
           {/* SIDEBAR — Pure Neon Cyan (Scrollbar Hidden) */}
       <aside
-        className={`fixed top-16 sm:top-20 lg:top-24 left-0 lg:left-4 bottom-0 lg:bottom-4 w-64 lg:w-64 clip-panel bg-[#0B0F17]/95 backdrop-blur-md border border-cyan-500/30 shadow-[0_0_30px_rgba(0,229,255,0.12)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-40 transition-transform duration-300 ease-in-out flex flex-col justify-between ${
+        className={`fixed top-16 sm:top-20 lg:top-24 left-0 lg:left-4 bottom-0 lg:bottom-4 w-64 lg:w-64 clip-panel bg-[#0B0F17]/95 backdrop-blur-md border border-cyan-500/30 shadow-[0_0_30px_rgba(0,229,255,0.12)] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-40 transition-transform duration-300 ease-in-out flex flex-col justify-between ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
@@ -143,7 +150,7 @@ function Admin() {
         {/* TOP SECTION: HEADER & NAVIGATION */}
         <div>
           {/* Header with pure cyan ambient glow */}
-          <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-cyan-500/15 via-cyan-500/5 to-transparent">
+          <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-linear-to-r from-cyan-500/15 via-cyan-500/5 to-transparent">
             <div className="flex items-center gap-2.5">
               {/* Cyan Glowing Shield Container */}
               <div className="w-8 h-8 rounded clip-btn bg-black/60 border border-cyan-400/60 flex items-center justify-center shadow-[0_0_14px_rgba(0,229,255,0.4)]">
@@ -151,7 +158,7 @@ function Admin() {
               </div>
 
               <div>
-                <h2 className="font-display font-700 text-base tracking-wider uppercase bg-gradient-to-r from-cyan-200 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                <h2 className="font-display font-700 text-base tracking-wider uppercase bg-linear-to-r from-cyan-200 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
                   Control Deck
                 </h2>
                 <span className="font-tech text-[10px] text-cyan-400/80 uppercase tracking-widest block">
@@ -184,8 +191,8 @@ function Admin() {
                   onClick={() => setIsSidebarOpen(false)}
                   className={`group relative flex items-center gap-3 px-3.5 py-2.5 clip-btn text-xs font-display font-700 tracking-wider uppercase transition-all duration-200 ${
                     isActive
-                      ? "bg-gradient-to-r from-cyan-500/25 via-cyan-500/10 to-transparent border-l-2 border-cyan-400 text-white shadow-[0_0_18px_rgba(0,229,255,0.25)] font-semibold"
-                      : "bg-white/[0.02] border-l-2 border-transparent text-gray-400 hover:bg-cyan-500/10 hover:border-cyan-400/50 hover:text-cyan-300 hover:translate-x-1 hover:shadow-[0_0_14px_rgba(0,229,255,0.15)]"
+                      ? "bg-linear-to-r from-cyan-500/25 via-cyan-500/10 to-transparent border-l-2 border-cyan-400 text-white shadow-[0_0_18px_rgba(0,229,255,0.25)] font-semibold"
+                      : "bg-white/2 border-l-2 border-transparent text-gray-400 hover:bg-cyan-500/10 hover:border-cyan-400/50 hover:text-cyan-300 hover:translate-x-1 hover:shadow-[0_0_14px_rgba(0,229,255,0.15)]"
                   }`}
                 >
                   {/* Icon Box */}
@@ -229,7 +236,7 @@ function Admin() {
 
           {/* Cyan Neon Energy Bar */}
           <div className="w-full bg-white/10 h-1 rounded-full overflow-hidden">
-            <div className="bg-gradient-to-r from-cyan-500 via-cyan-400 to-blue-400 h-full w-full shadow-[0_0_8px_rgba(0,229,255,0.5)]" />
+            <div className="bg-linear-to-r from-cyan-500 via-cyan-400 to-blue-400 h-full w-full shadow-[0_0_8px_rgba(0,229,255,0.5)]" />
           </div>
 
           {/* Operator Identifier */}

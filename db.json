@@ -17,7 +17,7 @@
         "zip": "678601",
         "country": "India"
       },
-      "isOnline": true
+      "isOnline": false
     },
     {
       "name": "moosa",
@@ -152,7 +152,7 @@
       "image": "https://i5.walmartimages.com/asr/94cb84a2-2e1f-4688-bc1c-300cf0de9843.5b3b6feb8172bb2dd1ebc78fc3bc2ea0.jpeg",
       "price": 21999,
       "stock": 0,
-      "isDisabled": false,
+      "isDisabled": true,
       "description": ""
     },
     {
@@ -450,6 +450,16 @@
       "description": "One Piece PS5 Controller | Custom Anime PlayStation 5 Controller | Straw Hat Gaming Setup",
       "isDisabled": false,
       "id": "Ywf_MS3TH_w"
+    },
+    {
+      "title": "Sony ps5 controller ",
+      "image": "https://i.pinimg.com/1200x/1a/4d/5d/1a4d5d4883aab733dcee14c9ce2122d4.jpg",
+      "category": "console",
+      "price": 5999,
+      "stock": 10,
+      "description": "lightning edition edotion",
+      "isDisabled": false,
+      "id": "8tvZadL2LZ0"
     }
   ],
   "orders": [
@@ -817,7 +827,18 @@
       "id": "OZ5ouTAXa5Y"
     }
   ],
-  "carts": [],
+  "carts": [
+    {
+      "userId": "n8rF63Yl7hs",
+      "productId": "7",
+      "title": "PS5 Gold Edition + Console x 1 + HeadPhone x 1",
+      "price": 64999,
+      "image": "https://i.pinimg.com/1200x/66/4e/6c/664e6c53a670bc3498da19bc310ac795.jpg",
+      "category": "playstation",
+      "quantity": 1,
+      "id": "vi_q8jkMo8M"
+    }
+  ],
   "wishlists": [],
   "$schema": "./node_modules/json-server/schema.json"
 }
